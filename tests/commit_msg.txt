@@ -1,0 +1,11 @@
+Complete Week 4 eval harness: full 30-question run with corrected golden_dataset
+
+Fixed ambiguous_06's reference answer (previously incorrectly claimed the
+corpus doesn't discuss chunking; Section 13 actually does). Patched its
+result into the existing full run rather than re-running all 30, since
+Groq's free-tier daily token limit was repeatedly hit during testing --
+noted as a real operational constraint on iterating with hosted LLM
+judges at scale. Final results: simple 9.6 correctness/0.95 citation,
+multihop 9.0/0.60, unanswerable 10.0 (perfect not-found detection),
+ambiguous 8.5/0.36 (lowest citation accuracy, consistent with the
+pattern that harder questions produce more model over-inference).

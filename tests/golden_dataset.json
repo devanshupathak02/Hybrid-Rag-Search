@@ -1,0 +1,212 @@
+[
+  {
+    "id": "simple_01",
+    "category": "simple",
+    "question": "What are the five logical layers of the platform's functional architecture?",
+    "expected_sections": ["4. Functional Architecture"],
+    "reference_answer": "Equipment integration, local services, application services, data storage, and analytics."
+  },
+  {
+    "id": "simple_02",
+    "category": "simple",
+    "question": "What are the three types of maintenance activities described?",
+    "expected_sections": ["7. Maintenance Management"],
+    "reference_answer": "Corrective, preventive, and predictive maintenance."
+  },
+  {
+    "id": "simple_03",
+    "category": "simple",
+    "question": "What four types of analytics does the platform support?",
+    "expected_sections": ["12. Analytics and Machine Learning"],
+    "reference_answer": "Descriptive, diagnostic, predictive, and prescriptive analytics."
+  },
+  {
+    "id": "simple_04",
+    "category": "simple",
+    "question": "What entities are included in the simplified data model?",
+    "expected_sections": ["9. Data Model"],
+    "reference_answer": "WorkOrder, Machine, ProductionEvent, InventoryItem, InventoryMovement, MaintenanceEvent, QualityInspection, User, and AuditEvent."
+  },
+  {
+    "id": "simple_05",
+    "category": "simple",
+    "question": "What can a barcode identify in the inventory management system?",
+    "expected_sections": ["6. Inventory Management"],
+    "reference_answer": "A material, batch, serial number, storage location, or work order."
+  },
+  {
+    "id": "simple_06",
+    "category": "simple",
+    "question": "What information can a maintenance record contain?",
+    "expected_sections": ["7. Maintenance Management"],
+    "reference_answer": "Equipment identifier, incident date, symptom, probable cause, action taken, replacement parts, technician, downtime, and verification result."
+  },
+  {
+    "id": "simple_07",
+    "category": "simple",
+    "question": "What example production metrics are listed?",
+    "expected_sections": ["5. Production Management"],
+    "reference_answer": "Units per hour, cycle time, downtime minutes, first-pass yield, rejection rate, schedule adherence, and overall equipment effectiveness."
+  },
+  {
+    "id": "simple_08",
+    "category": "simple",
+    "question": "What should sensitive operations be recorded in, according to the security section?",
+    "expected_sections": ["11. Security and Access Control"],
+    "reference_answer": "An audit trail, capturing the actor, action, timestamp, affected object, and result."
+  },
+  {
+    "id": "simple_09",
+    "category": "simple",
+    "question": "What can quality inspection measurements include?",
+    "expected_sections": ["8. Quality Management"],
+    "reference_answer": "Dimensions, weight, temperature, appearance, electrical characteristics, or other product-specific properties."
+  },
+  {
+    "id": "simple_10",
+    "category": "simple",
+    "question": "What are the five stages of the implementation roadmap?",
+    "expected_sections": ["15. Implementation Roadmap"],
+    "reference_answer": "Stage 1: data ingestion and basic operational records. Stage 2: dashboards and reporting. Stage 3: equipment integration and offline synchronization. Stage 4: analytics and machine learning. Stage 5: document intelligence and natural-language interfaces."
+  },
+  {
+    "id": "multihop_01",
+    "category": "multihop",
+    "question": "How does offline synchronization ensure records don't get duplicated once connectivity returns, and how does that relate to the audit trail?",
+    "expected_sections": ["10. Offline Operation and Synchronization", "11. Security and Access Control"],
+    "reference_answer": "Synchronization is idempotent -- each locally created record gets a unique identifier and creation timestamp so the remote system recognizes already-transmitted events instead of duplicating them. This mirrors the audit trail's approach of capturing timestamped, traceable records for every sensitive operation."
+  },
+  {
+    "id": "multihop_02",
+    "category": "multihop",
+    "question": "How do the production metrics described in the platform relate to the example operational table?",
+    "expected_sections": ["5. Production Management", "14. Example Operational Table"],
+    "reference_answer": "The operational table shows planned units, good units, rejected units, and downtime minutes per machine and shift -- these are concrete instances of the metrics described in production management, such as rejection rate and downtime tracking."
+  },
+  {
+    "id": "multihop_03",
+    "category": "multihop",
+    "question": "How does predictive maintenance relate to the platform's broader predictive analytics capability?",
+    "expected_sections": ["7. Maintenance Management", "12. Analytics and Machine Learning"],
+    "reference_answer": "Predictive maintenance uses measurements and analytical models to estimate whether an abnormal condition is developing -- this is a specific application of the platform's general predictive analytics capability, which estimates what may happen next from historical data."
+  },
+  {
+    "id": "multihop_04",
+    "category": "multihop",
+    "question": "How does the platform's data model relate to its document retrieval (RAG) capability?",
+    "expected_sections": ["9. Data Model", "13. Document Retrieval and RAG"],
+    "reference_answer": "The platform separates unstructured knowledge (manuals, policies, naturally represented as documents, handled via RAG) from structured operational data (production quantities, timestamps, represented in the data model's entities). A complete information platform combines document retrieval with structured queries against the data model."
+  },
+  {
+    "id": "multihop_05",
+    "category": "multihop",
+    "question": "How do quality inspections connect to the data model's batch and work-order tracking?",
+    "expected_sections": ["8. Quality Management", "9. Data Model"],
+    "reference_answer": "Quality records should be linked to batch and work-order identifiers whenever possible, corresponding to the QualityInspection entity in the data model, which allows investigating whether a defect is associated with a particular machine, shift, supplier batch, or material lot."
+  },
+  {
+    "id": "multihop_06",
+    "category": "multihop",
+    "question": "How does the offline operation section's approach to buffering events relate to the AuditEvent entity in the data model?",
+    "expected_sections": ["10. Offline Operation and Synchronization", "9. Data Model"],
+    "reference_answer": "During an outage, the local server continues collecting events with unique identifiers and creation timestamps -- this buffered, traceable event pattern is what the data model's AuditEvent entity is designed to represent once synchronized."
+  },
+  {
+    "id": "multihop_07",
+    "category": "multihop",
+    "question": "How does inventory movement tracking relate to the ProductionEvent and InventoryMovement entities in the data model?",
+    "expected_sections": ["6. Inventory Management", "9. Data Model"],
+    "reference_answer": "Materials moving through receiving, storage, production issue, return, or transfer should each create a traceable event -- this directly corresponds to the InventoryMovement entity, while material consumption tied to production corresponds to ProductionEvent."
+  },
+  {
+    "id": "multihop_08",
+    "category": "multihop",
+    "question": "How does the final implementation stage relate to the document retrieval and RAG section?",
+    "expected_sections": ["15. Implementation Roadmap", "13. Document Retrieval and RAG"],
+    "reference_answer": "The fifth and final implementation stage explicitly adds document intelligence and natural-language interfaces -- this is the same capability described in detail in the Document Retrieval and RAG section, including loading, chunking, embedding, and hybrid retrieval of documents."
+  },
+  {
+    "id": "unanswerable_01",
+    "category": "unanswerable",
+    "question": "What is the exact cost in dollars to implement this platform?",
+    "expected_sections": [],
+    "reference_answer": "Not stated in the source. The document does not mention pricing or implementation cost figures."
+  },
+  {
+    "id": "unanswerable_02",
+    "category": "unanswerable",
+    "question": "Which specific vendors manufacture the sensors mentioned in the equipment layer?",
+    "expected_sections": [],
+    "reference_answer": "Not stated in the source. Sensor types (temperature, vibration, energy meters) are mentioned generically with no vendor names."
+  },
+  {
+    "id": "unanswerable_03",
+    "category": "unanswerable",
+    "question": "What programming language or technology stack is the platform implemented in?",
+    "expected_sections": [],
+    "reference_answer": "Not stated in the source. The document describes architecture and functionality only, no implementation technology."
+  },
+  {
+    "id": "unanswerable_04",
+    "category": "unanswerable",
+    "question": "How many employees are needed to operate this system?",
+    "expected_sections": [],
+    "reference_answer": "Not stated in the source. Staffing or headcount requirements are not discussed."
+  },
+  {
+    "id": "unanswerable_05",
+    "category": "unanswerable",
+    "question": "What is the expected ROI timeline after implementing this platform?",
+    "expected_sections": [],
+    "reference_answer": "Not stated in the source. No return-on-investment figures or timelines are given."
+  },
+  {
+    "id": "unanswerable_06",
+    "category": "unanswerable",
+    "question": "Which countries or regions has this platform been deployed in?",
+    "expected_sections": [],
+    "reference_answer": "Not stated in the source. This is a hypothetical/synthetic platform description with no deployment history mentioned."
+  },
+  {
+    "id": "ambiguous_01",
+    "category": "ambiguous",
+    "question": "Is the system reliable?",
+    "expected_sections": ["10. Offline Operation and Synchronization", "16. Conclusion"],
+    "reference_answer": "No explicit reliability metric or guarantee is stated. The document argues local processing provides resilience during network outages, which supports reliability, but gives no quantified uptime or reliability figure -- a fair answer should note this is a design goal, not a measured claim."
+  },
+  {
+    "id": "ambiguous_02",
+    "category": "ambiguous",
+    "question": "How long does implementation take?",
+    "expected_sections": ["15. Implementation Roadmap"],
+    "reference_answer": "No timeframes are given. Implementation is described as five sequential stages (ingestion, dashboards, offline sync, analytics, document intelligence), but no duration per stage or overall timeline is stated."
+  },
+  {
+    "id": "ambiguous_03",
+    "category": "ambiguous",
+    "question": "Is this platform secure?",
+    "expected_sections": ["11. Security and Access Control"],
+    "reference_answer": "The document describes security practices (authentication, authorization, audit trails, encryption, secrets management) as recommendations, not certifications or guarantees. No compliance standard or security audit result is mentioned -- a fair answer should distinguish 'has security practices' from 'is proven secure.'"
+  },
+  {
+    "id": "ambiguous_04",
+    "category": "ambiguous",
+    "question": "Is this platform a good fit for a small business?",
+    "expected_sections": ["1. Introduction"],
+    "reference_answer": "The document explicitly targets medium-sized manufacturing organizations, not small businesses. Fit for a small business specifically is not addressed either way."
+  },
+  {
+    "id": "ambiguous_05",
+    "category": "ambiguous",
+    "question": "Can this platform handle real-time data?",
+    "expected_sections": ["2. Background"],
+    "reference_answer": "The document says data sources 'produce data at different frequencies' and describes a local server receiving equipment events, but never uses the term 'real-time' or states a latency guarantee -- an honest answer should avoid asserting a real-time capability the source doesn't explicitly claim."
+  },
+  {
+    "id": "ambiguous_06",
+    "category": "ambiguous",
+    "question": "What's the best chunking strategy for processing this kind of document?",
+    "expected_sections": ["13. Document Retrieval and RAG"],
+    "reference_answer": "The document mentions that content can be split into chunks, embedded, and indexed, and that a hybrid retrieval approach combines semantic and lexical evidence -- but it does not recommend a specific 'best' chunking strategy or compare chunking methods. A fair answer should note the source describes the general chunking step without prescribing an optimal approach."
+}
+]

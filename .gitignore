@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+chroma_db/
+.env
+venv/
+.venv/
+*.egg-info/
+data/sample_docs/620822428240003846.pdf
